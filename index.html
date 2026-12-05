@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Book</title>
+    <!-- Corrected static link for stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>My Contact Book</h1>
+
+        <!-- Screen 1: Folder Grid -->
+        <div id="folder-view" class="folder-grid">
+            <div class="folder-card" onclick="openFolder('mom')">
+                <div class="folder-icon">📁</div>
+                <span>Mom</span>
+            </div>
+            <div class="folder-card" onclick="openFolder('aai')">
+                <div class="folder-icon">📁</div>
+                <span>Aai</span>
+            </div>
+            <div class="folder-card" onclick="openFolder('appa')">
+                <div class="folder-icon">📁</div>
+                <span>Appa</span>
+            </div>
+        </div>
+
+        <!-- Screen 2: Contact List inside Folder -->
+        <div id="contact-view" class="hidden">
+            <div class="header-bar">
+                <button class="back-btn" onclick="goBack()">← Back</button>
+                <h2 id="current-folder-title">Folder</h2>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Contact Name</th>
+                        <th>Number</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="contact-list">
+                    <!-- Rows inserted dynamically by JavaScript -->
+                </tbody>
+            </table>
+
+            <div class="add-form">
+                <input type="text" id="new-name" placeholder="Add contact">
+                <input type="text" id="new-number" placeholder="Number">
+                <button onclick="addContact()">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corrected static link for JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
