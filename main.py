@@ -4,35 +4,37 @@ import os
 class ContactBook:
     def __init__(self, folder_name, initial_contacts=None):
         self.folder_name = folder_name
-        # Create a unique JSON file for each folder (e.g., mom_contacts.json)
         self.filename = f"{folder_name.lower()}_contacts.json"
-        self.load_contacts(initial_contacts)
+        self.contacts = initial_contacts if initial_contacts else []
+        self.load_contacts()
 
-    def load_contacts(self, initial_contacts):
-        # If the file exists, load saved contacts from it
-        if os.path.exists(self.filename):
-            with open(self.filename, "r") as f:
-                self.contacts = json.load(f)
-        else:
-            # Otherwise, use initial contacts and save them to the new file
-            self.contacts = initial_contacts if initial_contacts else []
-            self.save_contacts()
+    def load_contacts(self):
+        # Try loading from file if it exists (works locally)
+        try:
+            if os.path.exists(self.filename):
+                with open(self.filename, "r") as f:
+                    self.contacts = json.load(f)
+        except Exception:
+            pass  # Ignore file errors on read-only environments like Vercel
 
     def save_contacts(self):
-        # Save the current list of contacts into the JSON file
-        with open(self.filename, "w") as f:
-            json.dump(self.contacts, f, indent=4)
+        # Try saving to file (will pass silently if filesystem is read-only on Vercel)
+        try:
+            with open(self.filename, "w") as f:
+                json.dump(self.contacts, f, indent=4)
+        except Exception:
+            pass 
 
     def get_contacts(self):
         return self.contacts
 
     def add_contact(self, name, number):
         self.contacts.append({"name": name, "number": number})
-        self.save_contacts()  # Save changes to file immediately
+        self.save_contacts()
         return self.contacts
 
     def delete_contact(self, index):
         if 0 <= index < len(self.contacts):
             self.contacts.pop(index)
-            self.save_contacts()  # Save changes to file immediately
+            self.save_contacts()
         return self.contacts
