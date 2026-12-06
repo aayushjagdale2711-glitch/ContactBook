@@ -4,7 +4,9 @@ from Aai_server import aai_data
 from Appa_Server import appa_data
 
 # Set template_folder, static_folder, and static_url_path to root '.'
-app = Flask(__name__)
+app = Flask(__name__,
+           template_folder=".",
+           static_folder=None)
 
 folders = {
     "mom": mom_data,
