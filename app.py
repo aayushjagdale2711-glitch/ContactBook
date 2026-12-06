@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render, request, jsonify
 from mom_server import mom_data
 from Aai_server import aai_data
 from Appa_Server import appa_data
@@ -14,7 +14,7 @@ folders = {
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render("index.html")
 
 @app.route("/api/contacts/<folder_name>", methods=["GET"])
 def get_folder_contacts(folder_name):
