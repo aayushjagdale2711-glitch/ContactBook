@@ -3,38 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Book</title>
-    <!-- Corrected static link for stylesheet -->
+
+    <title>ContactBook</title>
+
     <link rel="stylesheet" href="/style.css">
 </head>
+
 <body>
+
     <div class="container">
-        <h1>My Contact Book</h1>
+
+        <div class="top-bar">
+            <h1>My Contact Book</h1>
+            <a href="/logout" class="logout-btn">🔒 Logout</a>
+        </div>
 
         <!-- Screen 1: Folder Grid -->
+
         <div id="folder-view" class="folder-grid">
+
             <div class="folder-card" onclick="openFolder('mom')">
                 <div class="folder-icon">📁</div>
                 <span>Mom</span>
             </div>
+
             <div class="folder-card" onclick="openFolder('aai')">
                 <div class="folder-icon">📁</div>
                 <span>Aai</span>
             </div>
+
             <div class="folder-card" onclick="openFolder('appa')">
                 <div class="folder-icon">📁</div>
                 <span>Appa</span>
             </div>
+
         </div>
 
-        <!-- Screen 2: Contact List inside Folder -->
+        <!-- Screen 2: Contact List -->
+
         <div id="contact-view" class="hidden">
+
             <div class="header-bar">
-                <button class="back-btn" onclick="goBack()">← Back</button>
+
+                <button class="back-btn" onclick="goBack()">
+                    ← Back
+                </button>
+
                 <h2 id="current-folder-title">Folder</h2>
+
             </div>
 
             <table>
+
                 <thead>
                     <tr>
                         <th>Contact Name</th>
@@ -42,20 +62,39 @@
                         <th>Action</th>
                     </tr>
                 </thead>
+
                 <tbody id="contact-list">
-                    <!-- Rows inserted dynamically by JavaScript -->
                 </tbody>
+
             </table>
 
             <div class="add-form">
-                <input type="text" id="new-name" placeholder="Add contact">
-                <input type="text" id="new-number" placeholder="Number">
+
+                <input
+                    type="text"
+                    id="new-name"
+                    placeholder="Add contact"
+                    maxlength="100"
+                >
+
+                <input
+                    type="text"
+                    id="new-number"
+                    placeholder="Number"
+                    maxlength="30"
+                >
+
                 <button onclick="addContact()">Add</button>
+
             </div>
+
+            <p id="status-message" role="status"></p>
+
         </div>
+
     </div>
 
-    <!-- Corrected static link for JavaScript -->
-    <script src="/script.js"></script>
+    <script src="/script.js" defer></script>
+
 </body>
 </html>
