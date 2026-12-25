@@ -1,4 +1,3 @@
-
 import os
 import hmac
 import time
@@ -487,9 +486,15 @@ def delete_folder_contact(folder_name, index):
 
     return jsonify(updated_list)
 
+#===========================================
+# 15. /favicon.ico
+#===========================================
+@app.route("/favicon.ico")
+def favicon():
+    return "", 204
 
 # ==========================================
-# 15. LOCAL DEVELOPMENT
+# 16. LOCAL DEVELOPMENT
 # ==========================================
 
 if __name__ == "__main__":
