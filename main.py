@@ -2,13 +2,14 @@ import json
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = "/tmp" if os.environ.get("VERCEL") == "1" else BASE_DIR
 
 
 class ContactBook:
     def __init__(self, folder_name, initial_contacts=None):
         self.folder_name = folder_name
         self.filename = os.path.join(
-            BASE_DIR, f"{folder_name.lower()}_contacts.json"
+            DATA_DIR, f"{folder_name.lower()}_contacts.json"
         )
         self.load_contacts(initial_contacts)
 
@@ -21,8 +22,6 @@ class ContactBook:
             self.save_contacts()
 
     def save_contacts(self):
-        # Note: On Vercel serverless, local file writes do not persist across
-        # cold starts/invocations. Use a database (e.g. Postgres/Redis) for production.
         with open(self.filename, "w", encoding="utf-8") as f:
             json.dump(self.contacts, f, indent=4)
 
